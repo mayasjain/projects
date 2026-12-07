@@ -281,7 +281,7 @@ vs.forEach(function(v){io.observe(v)})})();
 <script type="module" src="assets/lucy/chart.js?v=4"></script>
 <script type="module">
 const account = 'mayasjain';
-const excluded = new Set([account, 'projects', `${account}.github.io`]);
+const excluded = new Set([account, 'projects', 'valentine-letter', `${account}.github.io`]);
 const list = document.querySelector('[data-repo-list]');
 const pageSize = 100;
 const projectDetails = new Map([
@@ -297,6 +297,7 @@ const projectDetails = new Map([
   }],
   ["kit-study-planner", {
     title: "KIT Study Planner",
+    demo: "./kit-study-planner/",
     description: "An interactive academic planner for KIT Computer Science students to organise semesters, modules, exams and degree requirements."
   }],
   ["ml-trading", {
@@ -318,11 +319,6 @@ const projectDetails = new Map([
   ["java-graph-recommendation-system", {
     title: "Graph Recommendation System",
     description: "A graph-based product recommendation engine implementing directed graphs, recursive query parsing and recommendation algorithms."
-  }],
-  ["valentine-letter", {
-    title: "Valentine Letter",
-    demo: "https://mayasjain.github.io/valentine-letter/",
-    description: "A creative interactive web experience combining digital storytelling, animations and music."
   }],
 ]);
 
