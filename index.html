@@ -37,6 +37,8 @@ h2{font:600 25px/1.25 var(--sans);letter-spacing:-.012em;color:var(--ink);margin
 .repo-list a{justify-self:start;font:600 16px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
 .repo-list span{font:400 12px/1.5 var(--mono);color:var(--muted);text-align:right}
 .repo-list .demo-link{grid-column:1/-1;color:var(--accent);font:500 13px/1.5 var(--sans);text-underline-offset:3px}
+.repo-list figure{grid-column:1/-1;margin:8px 0 4px}
+.repo-list figcaption{margin-top:8px;color:var(--text);font:400 14px/1.6 var(--sans);max-width:76ch}
 .repo-profile{display:inline-block;margin-top:12px}
 img{display:block;width:100%;height:auto;background:var(--plate);border:1px solid var(--line);border-radius:6px}
 img+img{margin-top:10px}
@@ -287,16 +289,25 @@ const pageSize = 100;
 const projectDetails = new Map([
   ["rement-proj", {
     title: "Plant as Code",
+    screenshot: "assets/demos/plant-as-code.jpg",
+    alt: "3D recycling line with the jaw crusher selected and its capacity and throughput shown in the inspector.",
+    explanation: "Follow aggregate from the feed hopper through the crusher and screen to the sand and gravel stores. In the demo, the jaw crusher can handle 12 tonnes per hour. Change its capacity to see how much more the plant can process and which machine limits production next.",
     demo: "https://plant-as-code-demo.mayasjain646.workers.dev/",
     description: "An industrial plant digital twin with interactive 3D visualization, throughput simulation, bottleneck analysis and Git-based version control."
   }],
   ["kamun-app", {
     title: "KAMUN App",
+    screenshot: "assets/demos/kamun.jpg",
+    alt: "KAMUN Black Forest Summit home screen with the Karlsruhe Palace banner, conference schedule and news.",
+    explanation: "Used and loved by 250+ people over the three-day KAMUN conference in Karlsruhe. Delegates could check the next committee session and read updates from organisers in one place. On the final morning, one announcement covered both breakfast and the start of committee sessions.",
     demo: "https://kamun-2026-app.pages.dev/",
     description: "A full-stack Model United Nations conference platform with schedules, announcements, committee resources and an organiser dashboard."
   }],
   ["kit-study-planner", {
     title: "KIT Study Planner",
+    screenshot: "assets/demos/kit-study-planner.jpg",
+    alt: "Study roadmap with semesters down the left, subject areas across the top and movable module cards showing their credit values.",
+    explanation: "Start with a six-semester roadmap based on the KIT Informatik module handbook. Move a module to another semester to see how the credit load changes, or reserve credits for electives you’ll choose later. Your plan stays saved in your browser.",
     demo: "./kit-study-planner/",
     description: "An interactive academic planner for KIT Computer Science students to organise semesters, modules, exams and degree requirements."
   }],
@@ -359,6 +370,18 @@ async function loadRepositories() {
         demo.textContent = 'Live demo';
         demo.ariaLabel = details.title + ' live demo';
         item.append(demo);
+        const preview = document.createElement('figure');
+        const image = document.createElement('img');
+        image.src = details.screenshot;
+        image.alt = details.alt;
+        image.width = 1280;
+        image.height = 720;
+        image.loading = 'lazy';
+        const caption = document.createElement('figcaption');
+        caption.lang = 'en';
+        caption.textContent = details.explanation;
+        preview.append(image, caption);
+        item.append(preview);
       }
       entries.append(item);
     }
