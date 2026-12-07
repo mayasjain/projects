@@ -68,7 +68,7 @@ export function mountChart(el) {
   const canvas = el.querySelector('canvas'), ctx = canvas.getContext('2d');
   const css = getComputedStyle(document.documentElement);
   const C = { ink: css.getPropertyValue('--ink').trim() || '#f5f5f7', faint: css.getPropertyValue('--faint').trim() || '#82828b',
-    line: 'rgba(255,255,255,.09)', accent: css.getPropertyValue('--accent').trim() || '#ff5b2e', old: '#8a8f99' };
+    line: css.getPropertyValue('--line').trim(), accent: css.getPropertyValue('--accent').trim() || '#ff5b2e', old: '#8a8f99' };
   const peakEl = { ease: el.querySelector('[data-peak="ease"]'), quintic: el.querySelector('[data-peak="quintic"]') };
   const draw = (sim) => {
     const dpr = Math.min(devicePixelRatio, 2), w = canvas.clientWidth || W, h = canvas.clientHeight || H;
