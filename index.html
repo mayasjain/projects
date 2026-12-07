@@ -31,6 +31,11 @@ section{margin-top:72px}
 .no{font:500 13px var(--mono);color:var(--faint)}
 h2{font:600 25px/1.25 var(--sans);letter-spacing:-.012em;color:var(--ink);margin:0}
 .meta{grid-column:2;font:400 12.5px/1.6 var(--mono);color:var(--faint);margin:6px 0 0}
+.repo-list{list-style:none;padding:0;margin:0}
+.repo-list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.repo-list a{font:600 16px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+.repo-list span{font:400 12px/1.5 var(--mono);color:var(--muted);text-align:right}
+.repo-profile{display:inline-block;margin-top:12px}
 img{display:block;width:100%;height:auto;background:var(--plate);border:1px solid var(--line);border-radius:6px}
 img+img{margin-top:10px}
 .cap{font:400 12.5px/1.6 var(--mono);color:var(--faint);margin:10px 0 0}
@@ -168,6 +173,11 @@ dd{margin:0}
 <figcaption class="cap"><span class="lk lk-v"></span><span data-i18n="lk1">visitor</span> <span class="lk lk-e"></span><span data-i18n="lk2">restart from standstill, peak</span> <b data-peak="ease"></b> °/s² <span class="lk lk-q"></span><span data-i18n="lk3">quintic, peak</span> <b data-peak="quintic"></b> °/s² <button type="button" data-act="rerun" data-i18n="lk4">new walk</button><br><span data-i18n="lkc">Simulated: same walk, same camera.</span></figcaption>
 </figure>
 </section>
+<section id="github-projects" aria-labelledby="github-projects-title">
+<h2 id="github-projects-title" data-i18n="githubProjects">GitHub projects</h2>
+<ul class="repo-list" data-repo-list></ul>
+<a class="repo-profile" data-i18n="githubProfile" href="https://github.com/mayasjain?tab=repositories">Browse my repositories on GitHub</a>
+</section>
 </main>
 <script>
 (function(){
@@ -175,6 +185,8 @@ var DE={
 title:"Mayas Jain – Projekte",
 eyebrow:"B.Sc. Informatik · KIT · Karlsruhe",
 doc:"Projekte",
+githubProjects:"GitHub-Projekte",
+githubProfile:"Meine Repositories auf GitHub ansehen",
 note:"Ich studiere Informatik am KIT und entwickle Apps und Roboter. Lucy ist ein Hackathon-Teamprojekt.",
 how:"So funktioniert es",
 lh:"Lucy – eine Roboter-Eule, die dich beobachtet",
@@ -265,4 +277,45 @@ vs.forEach(function(v){io.observe(v)})})();
 <script type="importmap">{"imports":{"three":"./assets/lucy/vendor/three/build/three.module.js","three/addons/":"./assets/lucy/vendor/three/addons/"}}</script>
 <script type="module" src="assets/lucy/lucy.js?v=3"></script>
 <script type="module" src="assets/lucy/chart.js?v=3"></script>
+<script type="module">
+const account = 'mayasjain';
+const excluded = new Set([account, 'projects', `${account}.github.io`]);
+const list = document.querySelector('[data-repo-list]');
+const pageSize = 100;
+
+async function loadRepositories() {
+  const entries = document.createDocumentFragment();
+  for (let page = 1; ; page += 1) {
+    const url = new URL(`https://api.github.com/users/${account}/repos`);
+    url.search = new URLSearchParams({type: 'owner', sort: 'pushed', direction: 'desc', per_page: pageSize, page});
+    const response = await fetch(url, {credentials: 'omit', signal: AbortSignal.timeout(8000)});
+    if (!response.ok) return;
+    const repos = await response.json();
+
+    for (const repo of repos) {
+      if (repo.private || repo.fork || excluded.has(repo.name.toLowerCase())) continue;
+
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `https://github.com/${account}/${encodeURIComponent(repo.name)}`;
+      link.textContent = repo.name;
+      item.append(link);
+
+      if (repo.language) {
+        const language = document.createElement('span');
+        language.textContent = repo.language;
+        item.append(language);
+      }
+      entries.append(item);
+    }
+
+    if (repos.length < pageSize) break;
+  }
+  list.replaceChildren(entries);
+}
+
+loadRepositories().catch(() => {
+  // The profile link remains available when the API cannot be reached.
+});
+</script>
 </body></html>
